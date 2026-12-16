@@ -13,6 +13,19 @@ Adicione o marketplace deste repositório e instale o plugin:
 
 Antes do merge na `main`, o marketplace precisa apontar para o branch `pragmatico`. Não verifiquei a sintaxe exata para escolher um branch no `/plugin marketplace add`. Confira no próprio Claude Code, ou faça o merge primeiro.
 
+## Instalação sem o Marketplace (arquivos locais do Git)
+
+Clone o branch e aponte o Claude Code para a pasta:
+
+```bash
+git clone -b pragmatico https://github.com/edilsoncorrea/i-have-adhd ~/pragmatic-mode
+claude --plugin-dir ~/pragmatic-mode
+```
+
+Para instalar de forma permanente a partir da pasta local, use `/plugin marketplace add ~/pragmatic-mode` e depois `/plugin install pragmatic-mode@pragmatic-mode`. Atualize com `git -C ~/pragmatic-mode pull`.
+
+Esses comandos não foram testados nesta sessão. Confirme na sua versão do Claude Code.
+
 ## Usar por sessão
 
 - Ligar: `/pragmatic-mode`.

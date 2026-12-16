@@ -22,6 +22,26 @@ Veja [INSTALL.md](INSTALL.md), que cobre:
 - desligar temporariamente e religar;
 - manter o modo sempre ativo.
 
+## Instalação sem o Marketplace (arquivos locais do Git)
+
+Use esta forma se quiser instalar direto da pasta clonada, sem passar pelo marketplace do GitHub.
+
+1. Clone o branch:
+   ```bash
+   git clone -b pragmatico https://github.com/edilsoncorrea/i-have-adhd ~/pragmatic-mode
+   ```
+2. Escolha uma destas formas:
+   - **Só nesta sessão:** `claude --plugin-dir ~/pragmatic-mode`. Ao fechar o Claude Code, o plugin deixa de estar ativo.
+   - **Instalação permanente:** trate a pasta como marketplace local:
+     ```
+     /plugin marketplace add ~/pragmatic-mode
+     /plugin install pragmatic-mode@pragmatic-mode
+     ```
+3. Para atualizar, rode `git -C ~/pragmatic-mode pull` e reinicie o Claude Code.
+4. Para desinstalar, remova o plugin com `/plugin` e apague a pasta com `rm -rf ~/pragmatic-mode`.
+
+Os comandos `--plugin-dir` e `marketplace add` com caminho local não foram testados nesta sessão. Confirme na sua versão do Claude Code.
+
 ## Coexistência com a versão anterior
 
 O plugin se chama `pragmatic-mode`, diferente de `i-have-adhd`. As duas versões podem ser instaladas ao mesmo tempo, sem conflito de nome.
