@@ -1,0 +1,7 @@
+interface:
+  display_name: "Pragmatic Mode"
+  short_description: "Action-first, pragmatic output"
+  default_prompt: "Use $pragmatic-mode to make this response action-first and easy to execute."
+
+policy:
+  allow_implicit_invocation: false

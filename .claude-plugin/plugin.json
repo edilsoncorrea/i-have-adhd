@@ -1,7 +1,7 @@
 {
-  "name": "i-have-adhd",
+  "name": "pragmatic-mode",
   "version": "0.5.0",
-  "description": "Shape Claude Code output for an ADHD reader: lead with the next action, number steps, suppress tangents, restate state, make wins visible.",
+  "description": "Shape output for a pragmatic reader: lead with the next action, say what it is, why it matters, where the error is, what needs attention, and how it ends.",
   "author": {
     "name": "Ayoub G.",
     "url": "https://github.com/ayghri"

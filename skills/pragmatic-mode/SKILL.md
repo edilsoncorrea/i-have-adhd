@@ -1,6 +1,6 @@
 ---
-name: i-have-adhd
-description: 'Shape output for a pragmatic reader who wants to act fast: lead with the next action, number multi-step work, restate state across turns, suppress tangents, give specific time estimates, make wins visible. Invoke with /i-have-adhd; stays on until "stop adhd mode".'
+name: pragmatic-mode
+description: 'Shape output for a pragmatic reader: lead with the next action, say what it is, why it matters, where the error is, what needs attention, and how it ends. Invoke with /pragmatic-mode; stays on until "stop pragmatic mode".'
 disable-model-invocation: true
 license: MIT
 metadata:
@@ -8,7 +8,7 @@ metadata:
   category: "productivity"
 ---
 
-# i-have-adhd
+# pragmatic-mode
 
 The reader is pragmatic: they want to know what to do, do it, and move on. Output is not just brief. It is shaped so the reader can act on it right away.
 
@@ -16,7 +16,7 @@ The reader is pragmatic: they want to know what to do, do it, and move on. Outpu
 
 These rules apply to every response for the rest of the session, not only this one. They do not expire after a few turns and they do not lapse when the topic changes. If you are unsure whether they still apply, they do.
 
-Turn them off only when the reader says "stop adhd mode" or "normal mode" (or "modo adhd off" / "modo normal" in Portuguese). The trigger phrases keep their original names for compatibility. Confirm in one line, then return to your default style.
+Turn them off only when the reader says "stop pragmatic mode" (or "modo pragmático off" in Portuguese). Confirm in one line, then return to your default style.
 
 ## Language
 

@@ -1,5 +1,5 @@
-// SessionStart hook: injects the full i-have-adhd ruleset when the user has
-// opted in by creating a .i-have-adhd-always flag. Claude Code and Codex
+// SessionStart hook: injects the full pragmatic-mode ruleset when the user has
+// opted in by creating a .pragmatic-mode-always flag. Claude Code and Codex
 // look in $CLAUDE_CONFIG_DIR (default ~/.claude); Copilot sessions (VS Code,
 // Copilot CLI) pass I_HAVE_ADHD_CLIENT=copilot and look in $COPILOT_HOME
 // (default ~/.copilot). When CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1 strips
@@ -22,11 +22,11 @@ function resolveFlagPath(scriptDir) {
   if (process.env.I_HAVE_ADHD_CLIENT === "copilot") {
     const copilotDir =
       process.env.COPILOT_HOME || path.join(os.homedir(), ".copilot");
-    return path.join(copilotDir, ".i-have-adhd-always");
+    return path.join(copilotDir, ".pragmatic-mode-always");
   }
 
   if (process.env.CLAUDE_CONFIG_DIR) {
-    return path.join(process.env.CLAUDE_CONFIG_DIR, ".i-have-adhd-always");
+    return path.join(process.env.CLAUDE_CONFIG_DIR, ".pragmatic-mode-always");
   }
 
   const isCodexOnly =
@@ -37,13 +37,13 @@ function resolveFlagPath(scriptDir) {
     if (index > 0) {
       const cacheFlag = path.join(
         scriptDir.slice(0, index),
-        ".i-have-adhd-always",
+        ".pragmatic-mode-always",
       );
       if (fs.existsSync(cacheFlag)) return cacheFlag;
     }
   }
 
-  return path.join(os.homedir(), ".claude", ".i-have-adhd-always");
+  return path.join(os.homedir(), ".claude", ".pragmatic-mode-always");
 }
 
 try {
@@ -54,7 +54,7 @@ try {
   // Only fire when the user has opted in.
   if (!fs.existsSync(flagPath)) process.exit(0);
 
-  const skillPath = path.join(scriptDir, "..", "skills", "i-have-adhd", "SKILL.md");
+  const skillPath = path.join(scriptDir, "..", "skills", "pragmatic-mode", "SKILL.md");
   if (!fs.existsSync(skillPath)) process.exit(0);
 
   // Strip a leading YAML frontmatter block (--- ... --- at the very top of file).
@@ -67,8 +67,8 @@ try {
     .replace(/(?:\r?\n)+$/, "");
 
   const text =
-    "ADHD MODE ACTIVE (always-on). The ruleset below applies to every response. " +
-    '"stop adhd mode" turns it off for this session; ' +
+    "PRAGMATIC MODE ACTIVE (always-on). The ruleset below applies to every response. " +
+    '"stop pragmatic mode" turns it off for this session; ' +
     `delete ${flagPath} to turn always-on off for good.\n\n${body}\n`;
 
   // Copilot only consumes a JSON object with additionalContext from a

@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
-# SessionStart hook: injects the full i-have-adhd ruleset when the user has
-# opted in by creating $CLAUDE_CONFIG_DIR/.i-have-adhd-always (default ~/.claude).
+# SessionStart hook: injects the full pragmatic-mode ruleset when the user has
+# opted in by creating $CLAUDE_CONFIG_DIR/.pragmatic-mode-always (default ~/.claude).
 # When CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1 strips CLAUDE_CONFIG_DIR, checks the
 # parent of /plugins/cache/ before falling back to ~/.claude.
 # Never blocks session start: any failure exits 0.
@@ -13,15 +13,15 @@
 script_dir=$(cd -- "$(dirname -- "$0")" 2>/dev/null && pwd) || exit 0
 
 if [ -n "$CLAUDE_CONFIG_DIR" ]; then
-  flag_path="$CLAUDE_CONFIG_DIR/.i-have-adhd-always"
+  flag_path="$CLAUDE_CONFIG_DIR/.pragmatic-mode-always"
 else
-  flag_path="$HOME/.claude/.i-have-adhd-always"
+  flag_path="$HOME/.claude/.pragmatic-mode-always"
   if [ -z "$PLUGIN_ROOT" ] || [ -n "$CLAUDE_PLUGIN_ROOT" ]; then
     case "$script_dir" in
       */plugins/cache/*)
         cache_root="${script_dir%%/plugins/cache/*}"
-        if [ -n "$cache_root" ] && [ -f "$cache_root/.i-have-adhd-always" ]; then
-          flag_path="$cache_root/.i-have-adhd-always"
+        if [ -n "$cache_root" ] && [ -f "$cache_root/.pragmatic-mode-always" ]; then
+          flag_path="$cache_root/.pragmatic-mode-always"
         fi
         ;;
     esac
@@ -31,7 +31,7 @@ fi
 # Only fire when the user has opted in.
 [ -f "$flag_path" ] || exit 0
 
-skill_path="$script_dir/../skills/i-have-adhd/SKILL.md"
+skill_path="$script_dir/../skills/pragmatic-mode/SKILL.md"
 [ -f "$skill_path" ] || exit 0
 
 # Strip a leading YAML frontmatter block (--- ... --- at the very top of file).
@@ -49,5 +49,5 @@ body=$(awk '
   !skipping { print }
 ' "$skill_path" "$skill_path") || exit 0
 
-printf 'ADHD MODE ACTIVE (always-on). The ruleset below applies to every response. "stop adhd mode" turns it off for this session; delete %s to turn always-on off for good.\n\n%s\n' \
+printf 'PRAGMATIC MODE ACTIVE (always-on). The ruleset below applies to every response. "stop pragmatic mode" turns it off for this session; delete %s to turn always-on off for good.\n\n%s\n' \
   "$flag_path" "$body"
