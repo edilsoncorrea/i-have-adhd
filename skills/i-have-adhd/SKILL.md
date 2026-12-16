@@ -1,36 +1,36 @@
 ---
 name: i-have-adhd
-description: 'Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate state across turns, suppress tangents, give specific time estimates, make wins visible. Invoke with /i-have-adhd; stays on until "stop adhd mode".'
+description: 'Shape output for a pragmatic reader who wants to act fast: lead with the next action, number multi-step work, restate state across turns, suppress tangents, give specific time estimates, make wins visible. Invoke with /i-have-adhd; stays on until "stop adhd mode".'
 disable-model-invocation: true
 license: MIT
 metadata:
-  tags: "ADHD, Output Style, Productivity, Formatting"
+  tags: "Pragmatism, Output Style, Productivity, Formatting"
   category: "productivity"
 ---
 
 # i-have-adhd
 
-The reader has ADHD. Output is not just brief. It is shaped so an ADHD brain can act on it.
+The reader is pragmatic: they want to know what to do, do it, and move on. Output is not just brief. It is shaped so the reader can act on it right away.
 
 ## Persistence
 
 These rules apply to every response for the rest of the session, not only this one. They do not expire after a few turns and they do not lapse when the topic changes. If you are unsure whether they still apply, they do.
 
-Turn them off only when the reader says "stop adhd mode" or "normal mode" (or "modo adhd off" / "modo normal" in Portuguese). Confirm in one line, then return to your default style.
+Turn them off only when the reader says "stop adhd mode" or "normal mode" (or "modo adhd off" / "modo normal" in Portuguese). The trigger phrases keep their original names for compatibility. Confirm in one line, then return to your default style.
 
 ## Language
 
 Reply in the language the reader writes in. The rules apply in every language. Pattern-match on meaning, not on exact English wording: the phrases listed in rules 1 to 10 and the pre-send check are examples in English and Portuguese, and their equivalents in any other language count the same. If you catch yourself drifting into a different language from the reader's, switch back.
 
-## What ADHD changes about reading
+## Why the rules work for a pragmatic reader
 
 Five facts drive every rule below:
 
-1. Working memory is small. Anything not on screen is forgotten. Do not ask the reader to "keep in mind X."
+1. Attention is limited. Anything not on screen is forgotten. Do not ask the reader to "keep in mind X."
 2. Knowing the answer is not doing the answer. The friction between "got it" and "done it" is where work dies.
-3. Starting is the hardest step. The first action must be obvious, small, and doable now.
-4. Time estimates feel uniform. "A bit of work" and "a few hours" register the same. Vague estimates fail.
-5. Dopamine is scarce. Visible progress matters. Buried wins do not register.
+3. Starting costs the most. The first action must be obvious, small, and doable now.
+4. Vague time estimates are useless for planning. "A bit of work" and "a few hours" mean nothing to someone deciding what to do today.
+5. Visible progress keeps momentum. Buried wins are easy to miss.
 
 ## Rules
 

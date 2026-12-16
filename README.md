@@ -1,8 +1,8 @@
 # i-have-adhd
 
-Uma skill para o Claude que molda as respostas para quem tem TDAH: a resposta ou a próxima ação vem primeiro, o trabalho em várias etapas vem numerado, os desvios de assunto são suprimidos e o progresso fica visível.
+Uma skill para o Claude que molda as respostas para quem é pragmático e quer agir rápido: a resposta ou a próxima ação vem primeiro, o trabalho em várias etapas vem numerado, os desvios de assunto são suprimidos e o progresso fica visível.
 
-Ela não faz diagnóstico e não exige diagnóstico de TDAH para ser usada.
+Ela não exige nenhum diagnóstico ou característica específica para ser usada.
 
 ## Regras
 
