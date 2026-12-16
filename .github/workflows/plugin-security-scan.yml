@@ -4,42 +4,20 @@ on:
   pull_request:
     paths:
       - plugin.json
-      - package.json
-      - package-lock.json
       - SECURITY.md
-      - .codexignore
       - .claude-plugin/**
-      - .codex-plugin/**
-      - .agents/**
-      - .opencode/**
-      - com.github.copilot/**
-      - extensions/**
       - hooks/**
       - skills/**
-      - gemini-extension.json
-      - kimi.plugin.json
-      - qwen-extension.json
       - .github/dependabot.yml
       - .github/workflows/**
   push:
     branches: [main]
     paths:
       - plugin.json
-      - package.json
-      - package-lock.json
       - SECURITY.md
-      - .codexignore
       - .claude-plugin/**
-      - .codex-plugin/**
-      - .agents/**
-      - .opencode/**
-      - com.github.copilot/**
-      - extensions/**
       - hooks/**
       - skills/**
-      - gemini-extension.json
-      - kimi.plugin.json
-      - qwen-extension.json
       - .github/dependabot.yml
       - .github/workflows/**
   workflow_dispatch:
